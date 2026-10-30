@@ -624,7 +624,7 @@ func (ctl *Controller) updateTracks(playList string) {
         ctl.view.ClearTracks()
         for i, track := range ctl.tracks {
             log.Printf("Track: %d - %s - %s\n", i, track.Metadata.Title, track.Metadata.Artist)
-            ctl.view.AddTrack(track.Metadata.Title, track.Metadata.Artist)
+            ctl.view.AddTrack(track.Metadata.Title, track.Metadata.Artist, track.Metadata.Album)
             id := track.Id
             index := i
             ctl.pixbufRequest(track.Metadata.AlbumArt, TrackImageWidth,

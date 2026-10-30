@@ -149,18 +149,19 @@ func (view *View) createStatusIcon() error {
     return nil
 }
 
-func (view *View) addPlayListItem(title string, artist string,
-                                  album *gdk.Pixbuf) error {
+func (view *View) addPlayListItem(title string, artist string, album string,
+                                  albumPixbuf *gdk.Pixbuf) error {
     title = Sanitize(title)
     artist = Sanitize(artist)
+    album = Sanitize(album)
 
     grid, err := gtk.GridNew()
     if err != nil {
         return err
     }
 
-    if album != nil {
-        albumImage, err := gtk.ImageNewFromPixbuf(album)
+    if albumPixbuf != nil {
+        albumImage, err := gtk.ImageNewFromPixbuf(albumPixbuf)
         if err != nil {
             return err
         }
@@ -180,7 +181,7 @@ func (view *View) addPlayListItem(title string, artist string,
     if err != nil {
         return err
     }
-    artistLabel.SetMarkup("<span size=\"small\">" + artist + "</span>")
+    artistLabel.SetMarkup("<span size=\"small\">" + artist + " - " + album + "</span>")
     artistLabel.SetHAlign(gtk.ALIGN_START)
     artistLabel.SetEllipsize(pango.ELLIPSIZE_END)
     grid.Attach(artistLabel, 1, 1, 1, 1)
@@ -791,8 +792,8 @@ func (view *View) SetTrack(index int) {
     }
 }
 
-func (view *View) AddTrack(title string, artist string) error {
-    return view.addPlayListItem(title, artist, view.defaultTrackPixbuf)
+func (view *View) AddTrack(title string, artist string, album string) error {
+    return view.addPlayListItem(title, artist, album, view.defaultTrackPixbuf)
 }
 
 func (view *View) SetTrackAlbumArt(index int, album *gdk.Pixbuf) error {
