@@ -4,6 +4,7 @@ import (
     "log"
     "fmt"
     "net/url"
+    "runtime"
     "strings"
 
     "github.com/shumatech/wiimplay/mpris"
@@ -63,6 +64,7 @@ func createImageFromData(data []byte) (*gtk.Image, error) {
         return nil, err
     }
     image, err := gtk.ImageNewFromPixbuf(pixbuf)
+    runtime.KeepAlive(pixbuf)
     if err != nil {
         return nil, err
     }
@@ -159,8 +161,9 @@ func newScaledPixbufFromData(data []byte, w int, h int) (*gdk.Pixbuf, error) {
     }
 
     if (pixbuf.GetWidth() != w || pixbuf.GetHeight() != h) {
-        var err error
-        pixbuf, err = pixbuf.ScaleSimple(w, h, gdk.INTERP_BILINEAR)
+        src := pixbuf
+        pixbuf, err = src.ScaleSimple(w, h, gdk.INTERP_BILINEAR)
+        runtime.KeepAlive(src)
         if err != nil {
             return nil, err
         }

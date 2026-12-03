@@ -2,6 +2,7 @@ package ui
 
 import (
     "fmt"
+    "runtime"
     "strconv"
     "time"
 
@@ -103,6 +104,7 @@ func (view *View) createStatusIcon() error {
         return err
     }
     statusIcon, err := gtk.StatusIconNewFromPixbuf(icon)
+    runtime.KeepAlive(icon)
     if err != nil {
         return err
     }
