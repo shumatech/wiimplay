@@ -1,5 +1,7 @@
 wiimplay
 scan/scan
+playing/playing
+dlschemas/dlschemas
 \#*
 *~
 *.sublime-project
