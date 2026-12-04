@@ -442,7 +442,6 @@ func (ctl *Controller) sendNotification(md *wiimdev.Metadata) {
             err := pixbuf.SavePNG(tmpFile, 5)
             logErr(err)
         }
-        log.Printf("Sending notification")
         sendNotification(ctl.application, md.Title,
             md.Artist + "\n" + md.Album, tmpFile)
     })
@@ -518,12 +517,14 @@ func (ctl *Controller) updateInfo() {
         if metadataChanged {
             ctl.view.SetPlaying(newMd.Title, newMd.Artist, newMd.Album)
             if newMd.Title != "" {
+                log.Printf("Metadata changed: %s - %s", newMd.Title, newMd.Artist)
                 ctl.sendNotification(newMd)
                 defer ctl.emitMetadataChanged()
             }
         }
         if newInfo.Track != ctl.info.Track {
             ctl.view.SetTrack(newInfo.Track - 1)
+            log.Printf("Track changed: %d", newInfo.Track)
             if newInfo.Track == 0 {
                 // Track index of 0 indicates the WiiM is not playing from a playlist.
                 log.Println("Not playing from a playlist");
