@@ -455,6 +455,17 @@ func NewWiimDevice(urlString string) (*WiimDevice, error) {
     }
     device.playQueue = pqClients[0]
 
+    // WiiM closes after each response despite keep-alive, so avoid EOF on reuse
+    soapClient := http.Client{
+        Timeout: 5 * time.Second,
+        Transport: &http.Transport{
+            DisableKeepAlives: true,
+        },
+    }
+    device.transport.SOAPClient.HTTPClient = soapClient
+    device.control.SOAPClient.HTTPClient = soapClient
+    device.playQueue.SOAPClient.HTTPClient = soapClient
+
     hostname := strings.Split(url.Host, ":")[0]
     device.url = "https://" + hostname + "/httpapi.asp?command="
     device.client = &http.Client{
