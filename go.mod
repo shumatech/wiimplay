@@ -12,3 +12,5 @@ require (
 )
 
 require golang.org/x/sync v0.0.0-20210220032951-036812b2e83c // indirect
+
+replace github.com/gotk3/gotk3 => github.com/shumatech/gotk3 v0.0.0-20261006084353-f6ac43607cb2
