@@ -308,6 +308,7 @@ func (ctl *Controller) Pause() {
             ctl.info.TransportState = wiimdev.StatePaused
             ctl.view.SetPlayerState(PlayerPaused)
             device := ctl.device
+            ctl.emitStatusChanged()
             ctl.run( func() { logErr(device.Pause()) })
         }
     })
